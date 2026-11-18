@@ -1,0 +1,1101 @@
+{% extends "base.html" %}
+
+{% block title %}Command Centre | IBVAP{% endblock %}
+
+{% block content %}
+
+<style>
+/* =========================================================
+   COMMAND CENTRE - DARK GLASS THEME
+   ========================================================= */
+
+.command-page {
+    min-height: 100%;
+    padding: 28px 30px 40px;
+    color: #f7f7f7;
+}
+
+.command-page * {
+    box-sizing: border-box;
+}
+
+.command-hero {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.command-title {
+    margin: 0;
+    font-size: clamp(28px, 3vw, 42px);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #fff;
+}
+
+.command-subtitle {
+    margin: 10px 0 0;
+    color: rgba(255,255,255,.66);
+    font-size: 15px;
+}
+
+.command-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 17px;
+    border-radius: 999px;
+    border: 1px solid rgba(32,212,122,.22);
+    background: rgba(32,212,122,.08);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    box-shadow: 0 12px 30px rgba(0,0,0,.18);
+    backdrop-filter: blur(16px);
+}
+
+.command-status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #20d47a;
+    box-shadow: 0 0 15px rgba(32,212,122,.65);
+}
+
+.command-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.command-card {
+    position: relative;
+    overflow: hidden;
+    padding: 26px;
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,.13);
+    background:
+        linear-gradient(145deg, rgba(255,255,255,.105), rgba(255,255,255,.045)),
+        rgba(17,17,22,.76);
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.26),
+        inset 0 1px 0 rgba(255,255,255,.08);
+    backdrop-filter: blur(20px);
+}
+
+.command-card.full {
+    grid-column: 1 / -1;
+}
+
+.command-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(120deg, rgba(255,255,255,.045), transparent 40%);
+}
+
+.command-step {
+    position: relative;
+    display: flex;
+    gap: 15px;
+    margin-bottom: 21px;
+}
+
+.command-icon {
+    width: 50px;
+    height: 50px;
+    flex: 0 0 50px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,.13);
+    background: rgba(255,255,255,.08);
+    color: #fff;
+    font-size: 21px;
+}
+
+.command-icon.green {
+    color: #20d47a;
+    background: rgba(32,212,122,.10);
+    border-color: rgba(32,212,122,.24);
+}
+
+.command-icon.red {
+    color: #ff5d67;
+    background: rgba(255,93,103,.10);
+    border-color: rgba(255,93,103,.24);
+}
+
+.command-step h2 {
+    margin: 0 0 4px;
+    color: #fff;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.command-step p {
+    margin: 0;
+    color: rgba(255,255,255,.58);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.command-label {
+    display: block;
+    margin: 0 0 9px;
+    color: rgba(255,255,255,.55);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+}
+
+.command-input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,.13);
+    background: rgba(0,0,0,.25);
+    color: #fff;
+    outline: none;
+}
+
+.command-input:focus {
+    border-color: rgba(32,212,122,.55);
+    box-shadow: 0 0 0 3px rgba(32,212,122,.08);
+}
+
+.command-input::file-selector-button {
+    margin-right: 12px;
+    padding: 9px 13px;
+    border: 0;
+    border-radius: 10px;
+    background: #fff;
+    color: #111;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.key-textarea {
+    width: 100%;
+    min-height: 126px;
+    resize: vertical;
+    padding: 15px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,.13);
+    background: #090a0c;
+    color: #fff;
+    outline: none;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.key-textarea:focus {
+    border-color: rgba(32,212,122,.55);
+    box-shadow: 0 0 0 3px rgba(32,212,122,.08);
+}
+
+.key-file-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    align-items: center;
+}
+
+.small-btn {
+    padding: 10px 13px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.08);
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.small-btn:hover {
+    background: rgba(255,255,255,.13);
+}
+
+.decrypt-btn {
+    width: 100%;
+    margin-top: 16px;
+    padding: 15px;
+    border: 0;
+    border-radius: 14px;
+    background: #fff;
+    color: #111;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.decrypt-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.25);
+}
+
+.decrypt-btn:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.verification-panel {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    border: 1px dashed rgba(255,255,255,.14);
+    background: rgba(0,0,0,.13);
+}
+
+.verify-placeholder {
+    text-align: center;
+    color: rgba(255,255,255,.45);
+}
+
+.verify-symbol {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.10);
+    color: #fff;
+    font-size: 25px;
+}
+
+.result-card {
+    width: 100%;
+    padding: 20px;
+}
+
+.result-state {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 15px;
+}
+
+.result-state-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(32,212,122,.10);
+    border: 1px solid rgba(32,212,122,.25);
+    color: #20d47a;
+    font-weight: 900;
+}
+
+.result-state h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 17px;
+}
+
+.result-state p {
+    margin: 3px 0 0;
+    color: rgba(255,255,255,.50);
+    font-size: 12px;
+}
+
+.result-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+}
+
+.result-meta-box {
+    padding: 13px;
+    border-radius: 13px;
+    border: 1px solid rgba(255,255,255,.09);
+    background: rgba(255,255,255,.045);
+}
+
+.result-meta-box span {
+    display: block;
+    color: rgba(255,255,255,.40);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .9px;
+}
+
+.result-meta-box strong {
+    display: block;
+    margin-top: 6px;
+    color: #fff;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.download-decrypted {
+    display: inline-flex;
+    margin-top: 15px;
+    padding: 12px 16px;
+    border-radius: 11px;
+    background: #fff;
+    color: #111;
+    text-decoration: none;
+    font-weight: 900;
+}
+
+.alert-box {
+    display: none;
+    margin-top: 15px;
+    padding: 13px 15px;
+    border-radius: 13px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.alert-box.success {
+    color: #9ff2c6;
+    background: rgba(32,212,122,.09);
+    border: 1px solid rgba(32,212,122,.24);
+}
+
+.alert-box.error {
+    color: #ffb1b6;
+    background: rgba(255,93,103,.09);
+    border: 1px solid rgba(255,93,103,.25);
+}
+
+.security-strip {
+    margin-top: 22px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,93,103,.18);
+    background: rgba(255,93,103,.06);
+    color: rgba(255,255,255,.68);
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.security-strip strong {
+    color: #fff;
+}
+
+@media (max-width: 900px) {
+    .command-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .command-card.full {
+        grid-column: auto;
+    }
+
+    .command-hero {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 560px) {
+    .command-page {
+        padding: 20px 16px 30px;
+    }
+
+    .command-card {
+        padding: 20px;
+    }
+
+    .result-meta {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<div class="command-page">
+
+    <div class="command-hero">
+
+        <div>
+            <h1 class="command-title">Command Centre</h1>
+            <p class="command-subtitle">
+                Authenticate and decrypt protected daily snapshots.
+            </p>
+        </div>
+
+        <div class="command-status">
+            <span class="command-status-dot"></span>
+            SECURE CHANNEL
+        </div>
+
+    </div>
+
+
+    <div class="command-grid">
+
+        <!-- STEP 1 -->
+        <section class="command-card">
+
+            <div class="command-step">
+                <div class="command-icon green">▣</div>
+
+                <div>
+                    <h2>1. Receive Encrypted Package</h2>
+                    <p>
+                        Upload the encrypted PNG received from the
+                        Secure Data Transfer station.
+                    </p>
+                </div>
+            </div>
+
+            <label class="command-label" for="packageFile">
+                Encrypted PNG
+            </label>
+
+            <input
+                id="packageFile"
+                class="command-input"
+                type="file"
+                accept=".png,image/png"
+            >
+
+            <div class="alert-box" id="packageAlert"></div>
+
+        </section>
+
+
+        <!-- STEP 2 -->
+        <section class="command-card">
+
+            <div class="command-step">
+                <div class="command-icon red">⌁</div>
+
+                <div>
+                    <h2>2. Enter Transfer Key</h2>
+                    <p>
+                        Use the separate 256-bit transfer key supplied
+                        through the secure channel.
+                    </p>
+                </div>
+            </div>
+
+            <label class="command-label" for="keyInput">
+                Transfer Key
+            </label>
+
+            <textarea
+                id="keyInput"
+                class="key-textarea"
+                placeholder="Paste the Base64 transfer key here..."
+            ></textarea>
+
+            <div class="key-file-row">
+
+                <input
+                    id="keyFile"
+                    type="file"
+                    accept=".json,application/json"
+                    hidden
+                >
+
+                <button
+                    type="button"
+                    class="small-btn"
+                    id="loadKeyBtn"
+                >
+                    Load .key.json
+                </button>
+
+                <span
+                    id="keyFileName"
+                    style="color:rgba(255,255,255,.42);font-size:11px;"
+                >
+                    No key file selected
+                </span>
+
+            </div>
+
+            <button
+                type="button"
+                class="decrypt-btn"
+                id="decryptBtn"
+                disabled
+            >
+                Authenticate &amp; Decrypt
+            </button>
+
+            <div class="alert-box" id="keyAlert"></div>
+
+        </section>
+
+
+        <!-- RESULT -->
+        <section class="command-card full">
+
+            <div class="command-step">
+                <div class="command-icon">✓</div>
+
+                <div>
+                    <h2>3. Verification &amp; Decryption</h2>
+                    <p>
+                        The package is authenticated before the snapshot
+                        is released to the Command Centre.
+                    </p>
+                </div>
+            </div>
+
+            <div class="verification-panel" id="verificationPanel">
+
+                <div class="verify-placeholder">
+                    <div class="verify-symbol">◇</div>
+                    Waiting for encrypted package and transfer key
+                </div>
+
+            </div>
+
+            <div class="security-strip">
+                <strong>Security rule:</strong>
+                the image package and transfer key are treated as separate
+                credentials. A wrong key or corrupted package is rejected
+                by AES-GCM authentication.
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+
+<script>
+(() => {
+
+    const packageFile = document.getElementById("packageFile");
+    const keyInput = document.getElementById("keyInput");
+    const keyFile = document.getElementById("keyFile");
+    const loadKeyBtn = document.getElementById("loadKeyBtn");
+    const keyFileName = document.getElementById("keyFileName");
+    const decryptBtn = document.getElementById("decryptBtn");
+
+    const verificationPanel =
+        document.getElementById("verificationPanel");
+
+    const packageAlert =
+        document.getElementById("packageAlert");
+
+    const keyAlert =
+        document.getElementById("keyAlert");
+
+    let selectedPackage = null;
+
+    function base64ToBytes(base64) {
+
+        const binary = atob(
+            base64.replace(/\s/g, "")
+        );
+
+        const bytes = new Uint8Array(
+            binary.length
+        );
+
+        for (let i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+        }
+
+        return bytes;
+    }
+
+    function bytesToText(bytes) {
+        return new TextDecoder().decode(bytes);
+    }
+
+    function showAlert(element, message, type) {
+        element.className = `alert-box ${type}`;
+        element.textContent = message;
+        element.style.display = "block";
+    }
+
+    function clearAlert(element) {
+        element.style.display = "none";
+    }
+
+    function updateButton() {
+        decryptBtn.disabled = !(
+            selectedPackage &&
+            keyInput.value.trim()
+        );
+    }
+
+    async function extractPayloadFromPng(file) {
+
+        const bitmap = await createImageBitmap(file);
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = bitmap.width;
+        canvas.height = bitmap.height;
+
+        const ctx = canvas.getContext("2d", {
+            willReadFrequently: true
+        });
+
+        ctx.drawImage(bitmap, 0, 0);
+
+        const imageData = ctx.getImageData(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        const rgba = imageData.data;
+
+        const pixelCount =
+            canvas.width * canvas.height;
+
+        const raw = new Uint8Array(
+            pixelCount * 3
+        );
+
+        for (let i = 0; i < pixelCount; i++) {
+
+            const src = i * 4;
+            const dst = i * 3;
+
+            raw[dst] = rgba[src];
+            raw[dst + 1] = rgba[src + 1];
+            raw[dst + 2] = rgba[src + 2];
+        }
+
+        const magic =
+            new TextEncoder().encode(
+                "IBVAP-SECURE-PNG-V1"
+            );
+
+        for (let i = 0; i < magic.length; i++) {
+            if (raw[i] !== magic[i]) {
+                throw new Error(
+                    "Invalid IBVAP encrypted package."
+                );
+            }
+        }
+
+        const view = new DataView(
+            raw.buffer
+        );
+
+        const metadataLength =
+            view.getUint32(
+                magic.length,
+                true
+            );
+
+        const metadataStart =
+            magic.length + 4;
+
+        const metadataEnd =
+            metadataStart + metadataLength;
+
+        if (
+            metadataEnd > raw.length
+        ) {
+            throw new Error(
+                "Corrupted package metadata."
+            );
+        }
+
+        const metadata = JSON.parse(
+            bytesToText(
+                raw.slice(
+                    metadataStart,
+                    metadataEnd
+                )
+            )
+        );
+
+        const ciphertext = raw.slice(
+            metadataEnd,
+            metadataEnd +
+            metadata.ciphertext_size
+        );
+
+        if (
+            ciphertext.length !==
+            metadata.ciphertext_size
+        ) {
+            throw new Error(
+                "Encrypted payload is incomplete."
+            );
+        }
+
+        return {
+            metadata,
+            ciphertext
+        };
+    }
+
+    packageFile.addEventListener(
+        "change",
+        () => {
+
+            selectedPackage =
+                packageFile.files[0] || null;
+
+            clearAlert(packageAlert);
+
+            if (selectedPackage) {
+
+                showAlert(
+                    packageAlert,
+                    `Package loaded: ${selectedPackage.name}`,
+                    "success"
+                );
+
+            }
+
+            updateButton();
+        }
+    );
+
+    keyInput.addEventListener(
+        "input",
+        () => {
+            clearAlert(keyAlert);
+            updateButton();
+        }
+    );
+
+    loadKeyBtn.addEventListener(
+        "click",
+        () => {
+            keyFile.click();
+        }
+    );
+
+    keyFile.addEventListener(
+        "change",
+        async () => {
+
+            const file =
+                keyFile.files[0];
+
+            if (!file) return;
+
+            keyFileName.textContent =
+                file.name;
+
+            try {
+
+                const text =
+                    await file.text();
+
+                const data =
+                    JSON.parse(text);
+
+                if (!data.key_base64) {
+                    throw new Error(
+                        "key_base64 is missing."
+                    );
+                }
+
+                keyInput.value =
+                    data.key_base64.trim();
+
+                showAlert(
+                    keyAlert,
+                    "Transfer key loaded successfully.",
+                    "success"
+                );
+
+                updateButton();
+
+            } catch (error) {
+
+                showAlert(
+                    keyAlert,
+                    "Unable to load key file: " +
+                    error.message,
+                    "error"
+                );
+
+            }
+        }
+    );
+
+    decryptBtn.addEventListener(
+        "click",
+        async () => {
+
+            if (!selectedPackage) {
+                showAlert(
+                    packageAlert,
+                    "Please upload the encrypted PNG.",
+                    "error"
+                );
+                return;
+            }
+
+            const keyBase64 =
+                keyInput.value.trim();
+
+            if (!keyBase64) {
+                showAlert(
+                    keyAlert,
+                    "Please enter the transfer key.",
+                    "error"
+                );
+                return;
+            }
+
+            decryptBtn.disabled = true;
+            decryptBtn.textContent =
+                "Authenticating & Decrypting…";
+
+            try {
+
+                const {
+                    metadata,
+                    ciphertext
+                } = await extractPayloadFromPng(
+                    selectedPackage
+                );
+
+                if (
+                    metadata.algorithm !==
+                    "AES-256-GCM"
+                ) {
+                    throw new Error(
+                        "Unsupported encryption algorithm."
+                    );
+                }
+
+                const keyBytes =
+                    base64ToBytes(keyBase64);
+
+                if (
+                    keyBytes.length !== 32
+                ) {
+                    throw new Error(
+                        "Invalid transfer key. AES-256 requires 32 bytes."
+                    );
+                }
+
+                const cryptoKey =
+                    await crypto.subtle.importKey(
+                        "raw",
+                        keyBytes,
+                        {
+                            name: "AES-GCM"
+                        },
+                        false,
+                        ["decrypt"]
+                    );
+
+                const iv =
+                    base64ToBytes(
+                        metadata.iv_base64
+                    );
+
+                if (iv.length !== 12) {
+                    throw new Error(
+                        "Invalid AES-GCM IV."
+                    );
+                }
+
+                const plaintext =
+                    await crypto.subtle.decrypt(
+                        {
+                            name: "AES-GCM",
+                            iv: iv
+                        },
+                        cryptoKey,
+                        ciphertext
+                    );
+
+                const decryptedBytes =
+                    new Uint8Array(
+                        plaintext
+                    );
+
+                const blob =
+                    new Blob(
+                        [decryptedBytes],
+                        {
+                            type:
+                                "application/octet-stream"
+                        }
+                    );
+
+                const url =
+                    URL.createObjectURL(blob);
+
+                verificationPanel.innerHTML = `
+                    <div class="result-card">
+
+                        <div class="result-state">
+
+                            <div class="result-state-icon">
+                                ✓
+                            </div>
+
+                            <div>
+                                <h3>
+                                    Package Authenticated
+                                </h3>
+
+                                <p>
+                                    AES-256-GCM authentication successful.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="result-meta">
+
+                            <div class="result-meta-box">
+                                <span>Original File</span>
+                                <strong>
+                                    ${escapeHtml(
+                                        metadata.original_filename
+                                    )}
+                                </strong>
+                            </div>
+
+                            <div class="result-meta-box">
+                                <span>Original Size</span>
+                                <strong>
+                                    ${formatBytes(
+                                        metadata.original_size
+                                    )}
+                                </strong>
+                            </div>
+
+                            <div class="result-meta-box">
+                                <span>Encryption</span>
+                                <strong>
+                                    ${escapeHtml(
+                                        metadata.algorithm
+                                    )}
+                                </strong>
+                            </div>
+
+                            <div class="result-meta-box">
+                                <span>Snapshot Created</span>
+                                <strong>
+                                    ${escapeHtml(
+                                        new Date(
+                                            metadata.created_at
+                                        ).toLocaleString()
+                                    )}
+                                </strong>
+                            </div>
+
+                        </div>
+
+                        <a
+                            class="download-decrypted"
+                            href="${url}"
+                            download="${escapeHtml(
+                                metadata.original_filename
+                            )}"
+                        >
+                            Download Decrypted Snapshot
+                        </a>
+
+                    </div>
+                `;
+
+                showAlert(
+                    keyAlert,
+                    "Authentication successful. Snapshot decrypted.",
+                    "success"
+                );
+
+            } catch (error) {
+
+                console.error(error);
+
+                verificationPanel.innerHTML = `
+                    <div class="verify-placeholder">
+
+                        <div
+                            class="verify-symbol"
+                            style="
+                                color:#ff5d67;
+                                background:rgba(255,93,103,.09);
+                                border-color:rgba(255,93,103,.25);
+                            "
+                        >
+                            !
+                        </div>
+
+                        <div style="color:#ffb1b6;">
+                            Authentication failed
+                        </div>
+
+                        <div
+                            style="
+                                margin-top:7px;
+                                color:rgba(255,255,255,.42);
+                                font-size:11px;
+                            "
+                        >
+                            Wrong key, corrupted package,
+                            or unsupported package format.
+                        </div>
+
+                    </div>
+                `;
+
+                showAlert(
+                    keyAlert,
+                    "Decryption rejected: " +
+                    (error.message || "Invalid package or key."),
+                    "error"
+                );
+
+            } finally {
+
+                decryptBtn.disabled = false;
+                decryptBtn.textContent =
+                    "Authenticate & Decrypt";
+
+                updateButton();
+            }
+        }
+    );
+
+    function formatBytes(bytes) {
+
+        if (bytes < 1024)
+            return `${bytes} B`;
+
+        if (bytes < 1024 * 1024)
+            return `${(bytes / 1024).toFixed(1)} KB`;
+
+        if (bytes < 1024 * 1024 * 1024)
+            return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+
+        return `${(
+            bytes /
+            (1024 * 1024 * 1024)
+        ).toFixed(2)} GB`;
+    }
+
+    function escapeHtml(value) {
+
+        return String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
+
+})();
+</script>
+
+{% endblock %}

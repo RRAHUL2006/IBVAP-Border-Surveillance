@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="investigator-page">
+
+    <div class="page-header investigator-header">
+        <div>
+            <div class="investigator-title-row">
+                <div class="investigator-icon">✦</div>
+                <div>
+                    <h1>AI Investigator</h1>
+                    <p>
+                        Ask questions about surveillance activity using the existing
+                        IBVAP investigation and RAG service.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="investigator-status">
+            <span class="status-dot"></span>
+            Investigation Ready
+        </div>
+    </div>
+
+    <section class="investigator-card">
+
+        <div class="investigator-card-header">
+            <div>
+                <h2>Ask the Investigator</h2>
+                <p>
+                    Enter a natural-language question about detected events,
+                    cameras, vehicles, intrusions, or loitering activity.
+                </p>
+            </div>
+        </div>
+
+        <form id="investigator-form">
+
+            <div class="investigator-input-wrapper">
+                <span class="investigator-search-icon">⌕</span>
+
+                <input
+                    id="investigator-query"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="e.g. What happened around CAM-01?"
+                >
+
+                <button
+                    id="investigator-submit"
+                    type="submit"
+                    class="investigator-button"
+                >
+                    <span id="investigator-button-icon">⌕</span>
+                    <span id="investigator-button-text">Investigate</span>
+                </button>
+            </div>
+
+        </form>
+
+        <div class="example-section">
+            <span class="example-label">Try an example:</span>
+
+            <div class="example-buttons">
+
+                <button
+                    type="button"
+                    class="example-query"
+                    data-query="What happened around CAM-01?"
+                >
+                    What happened around CAM-01?
+                </button>
+
+                <button
+                    type="button"
+                    class="example-query"
+                    data-query="Show recent intrusion events"
+                >
+                    Show recent intrusion events
+                </button>
+
+                <button
+                    type="button"
+                    class="example-query"
+                    data-query="Were any vehicles detected after midnight?"
+                >
+                    Vehicles after midnight
+                </button>
+
+                <button
+                    type="button"
+                    class="example-query"
+                    data-query="Summarise all loitering events"
+                >
+                    Summarise loitering events
+                </button>
+
+            </div>
+        </div>
+
+    </section>
+
+    <div id="investigator-phase" class="investigator-phase ready">
+        <span class="phase-indicator"></span>
+        <span id="investigator-phase-text">
+            Ready — enter a question below
+        </span>
+    </div>
+
+    <section
+        id="investigator-loading"
+        class="investigator-card investigator-loading hidden"
+    >
+        <div class="loading-animation">
+            <div class="loading-ring"></div>
+        </div>
+
+        <div>
+            <h3 id="loading-title">Searching event database...</h3>
+            <p id="loading-description">
+                Finding relevant surveillance records.
+            </p>
+        </div>
+    </section>
+
+    <section
+        id="investigator-error"
+        class="investigator-card investigator-error hidden"
+    >
+        <div class="result-alert-icon">!</div>
+
+        <div>
+            <h3>Investigation Error</h3>
+            <p id="investigator-error-text"></p>
+        </div>
+    </section>
+
+    <section
+        id="investigator-no-results"
+        class="investigator-card investigator-empty hidden"
+    >
+        <div class="empty-investigator-icon">⌕</div>
+
+        <div>
+            <h3>No Matching Evidence</h3>
+            <p>
+                The investigation service did not return matching surveillance
+                events for this question.
+            </p>
+        </div>
+    </section>
+
+    <section
+        id="investigator-result"
+        class="investigator-result hidden"
+    >
+
+        <div class="result-header">
+
+            <div>
+                <div class="result-label">
+                    <span class="result-ai-icon">✦</span>
+                    GROUNDED INVESTIGATION
+                </div>
+
+                <h2>Investigation Result</h2>
+            </div>
+
+            <div id="result-event-count" class="result-count">
+                0 events
+            </div>
+
+        </div>
+
+        <div class="question-display">
+            <div class="question-label">QUESTION</div>
+            <div id="result-question"></div>
+        </div>
+
+        <div class="answer-card">
+
+            <div class="answer-header">
+                <span class="answer-icon">✦</span>
+                <span>AI Analysis</span>
+            </div>
+
+            <div
+                id="result-answer"
+                class="answer-content"
+            ></div>
+
+        </div>
+
+        <div
+            id="result-report-wrapper"
+            class="report-card hidden"
+        >
+            <div class="answer-header">
+                <span class="answer-icon">▣</span>
+                <span>Investigation Report</span>
+            </div>
+
+            <div
+                id="result-report"
+                class="report-content"
+            ></div>
+        </div>
+
+        <div
+            id="retrieved-events-wrapper"
+            class="retrieved-events"
+        >
+
+            <div class="retrieved-header">
+                <div>
+                    <h3>Retrieved Evidence</h3>
+                    <p>
+                        Events returned by the existing investigation service.
+                    </p>
+                </div>
+            </div>
+
+            <div id="retrieved-events-list"></div>
+
+        </div>
+
+    </section>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/investigator.js') }}"></script>
+{% endblock %}

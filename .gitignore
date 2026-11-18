@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+outputs/
+*.log
+.venv/
+venv/
+
+.env
+database/ibvap.db
+evidence/

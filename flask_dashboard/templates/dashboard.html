@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}
+IBVAP Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="page">
+
+    <h1>Dashboard</h1>
+
+    <p class="subtitle">
+        Real-time AI video intelligence
+    </p>
+
+    <div class="stats">
+
+        <div class="card">
+            <div>Cameras</div>
+            <strong id="cameraCount">0</strong>
+        </div>
+
+        <div class="card">
+            <div>Total Events</div>
+            <strong id="eventCount">0</strong>
+        </div>
+
+        <div class="card">
+            <div>Object Detections</div>
+            <strong id="objectCount">0</strong>
+        </div>
+
+        <div class="card">
+            <div>Security Alerts</div>
+            <strong id="securityCount">0</strong>
+        </div>
+
+    </div>
+
+    <h2>AI Processing Modes</h2>
+
+    <div class="modes">
+
+        <a href="/processing?mode=MODE_1" class="mode-card">
+            <span>MODE 1</span>
+            <h3>Person & Vehicle Tracking</h3>
+            <p>
+                YOLO-based person and vehicle detection
+                with tracking.
+            </p>
+        </a>
+
+        <a href="/processing?mode=MODE_2" class="mode-card">
+            <span>MODE 2</span>
+            <h3>Face Recognition</h3>
+            <p>
+                Face detection and identity recognition.
+            </p>
+        </a>
+
+        <a href="/processing?mode=MODE_3" class="mode-card">
+            <span>MODE 3</span>
+            <h3>ANPR + OCR</h3>
+            <p>
+                License plate detection and OCR.
+            </p>
+        </a>
+
+        <a href="/processing?mode=MODE_4" class="mode-card">
+            <span>MODE 4</span>
+            <h3>Intrusion Security</h3>
+            <p>
+                Restricted-zone intrusion and loitering detection.
+            </p>
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script
+    src="{{ url_for('static', filename='js/dashboard.js') }}">
+</script>
+
+{% endblock %}

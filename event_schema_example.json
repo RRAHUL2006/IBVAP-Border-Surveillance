@@ -1,0 +1,19 @@
+{
+  "event_type": "object_tracking",
+  "timestamp": "2026-08-29T12:00:00.000",
+  "mode": "person_vehicle_tracking",
+  "frame_no": 123,
+  "track_id": 17,
+  "object_type": "car",
+  "confidence": 0.94,
+  "bbox": {
+    "x1": 100,
+    "y1": 180,
+    "x2": 420,
+    "y2": 390
+  },
+  "center": {
+    "x": 260,
+    "y": 285
+  }
+}

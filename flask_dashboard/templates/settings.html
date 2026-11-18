@@ -1,0 +1,326 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="settings-page">
+
+    <div class="page-header settings-header">
+        <div>
+            <h1>Settings</h1>
+            <p>
+                System diagnostics, connection status, and operator configuration.
+            </p>
+        </div>
+    </div>
+
+    <!-- Overall system status -->
+    <section class="settings-card">
+
+        <div class="settings-card-header">
+
+            <div class="settings-heading">
+                <div class="settings-heading-icon">
+                    ⚙
+                </div>
+
+                <div>
+                    <h2>Connection Status</h2>
+                    <p>
+                        Live status of the IBVAP backend services.
+                    </p>
+                </div>
+            </div>
+
+            <div class="settings-header-actions">
+
+                <span
+                    id="last-health-check"
+                    class="last-check"
+                >
+                    Not checked yet
+                </span>
+
+                <button
+                    id="health-check-button"
+                    class="settings-check-button"
+                    type="button"
+                >
+                    <span id="health-check-icon">↻</span>
+                    <span id="health-check-text">Check</span>
+                </button>
+
+            </div>
+
+        </div>
+
+        <div
+            id="overall-status"
+            class="overall-status checking"
+        >
+            <span class="overall-status-dot"></span>
+
+            <div>
+                <strong id="overall-status-title">
+                    Checking system...
+                </strong>
+
+                <span id="overall-status-description">
+                    Connecting to the IBVAP API.
+                </span>
+            </div>
+        </div>
+
+        <!-- Services -->
+        <div class="service-list">
+
+            <!-- FastAPI -->
+            <div class="service-row">
+
+                <div class="service-left">
+
+                    <div
+                        id="api-service-icon"
+                        class="service-icon checking"
+                    >
+                        ◈
+                    </div>
+
+                    <div>
+                        <div class="service-name">
+                            API Service
+                        </div>
+
+                        <div
+                            id="api-service-detail"
+                            class="service-detail"
+                        >
+                            Checking FastAPI...
+                        </div>
+                    </div>
+
+                </div>
+
+                <div
+                    id="api-service-status"
+                    class="service-status checking"
+                >
+                    Checking
+                </div>
+
+            </div>
+
+            <!-- Database -->
+            <div class="service-row">
+
+                <div class="service-left">
+
+                    <div
+                        id="database-service-icon"
+                        class="service-icon checking"
+                    >
+                        ◉
+                    </div>
+
+                    <div>
+                        <div class="service-name">
+                            PostgreSQL Database
+                        </div>
+
+                        <div class="service-detail">
+                            Existing database connection
+                        </div>
+                    </div>
+
+                </div>
+
+                <div
+                    id="database-service-status"
+                    class="service-status checking"
+                >
+                    Checking
+                </div>
+
+            </div>
+
+            <!-- Ollama -->
+            <div class="service-row">
+
+                <div class="service-left">
+
+                    <div
+                        id="ollama-service-icon"
+                        class="service-icon checking"
+                    >
+                        ✦
+                    </div>
+
+                    <div>
+                        <div class="service-name">
+                            Ollama / AI Engine
+                        </div>
+
+                        <div class="service-detail">
+                            Used for RAG investigation
+                        </div>
+                    </div>
+
+                </div>
+
+                <div
+                    id="ollama-service-status"
+                    class="service-status checking"
+                >
+                    Checking
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- System Information -->
+    <section class="settings-card">
+
+        <div class="settings-card-header simple">
+
+            <div class="settings-heading">
+
+                <div class="settings-heading-icon">
+                    ℹ
+                </div>
+
+                <div>
+                    <h2>System Information</h2>
+                    <p>
+                        Current IBVAP service configuration.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="system-info-list">
+
+            <div class="system-info-row">
+                <span>Application</span>
+                <strong>IBVAP</strong>
+            </div>
+
+            <div class="system-info-row">
+                <span>Version</span>
+                <strong>2.1.0</strong>
+            </div>
+
+            <div class="system-info-row">
+                <span>Frontend</span>
+                <strong>Flask Dashboard</strong>
+            </div>
+
+            <div class="system-info-row">
+                <span>Backend API</span>
+                <strong class="mono">127.0.0.1:8000</strong>
+            </div>
+
+            <div class="system-info-row">
+                <span>Dashboard</span>
+                <strong class="mono">127.0.0.1:5000</strong>
+            </div>
+
+            <div class="system-info-row">
+                <span>AI Engine</span>
+                <strong class="mono">Ollama :11434</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Processing Modes -->
+    <section class="settings-card">
+
+        <div class="settings-card-header simple">
+
+            <div class="settings-heading">
+
+                <div class="settings-heading-icon">
+                    ◈
+                </div>
+
+                <div>
+                    <h2>AI Processing Modes</h2>
+                    <p>
+                        Processing capabilities available through the existing backend.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="mode-status-grid">
+
+            <div class="mode-status-card">
+                <div class="mode-number">01</div>
+
+                <div>
+                    <strong>Object Tracking</strong>
+                    <span>YOLO-based detection and tracking</span>
+                </div>
+
+                <div class="mode-enabled">
+                    Available
+                </div>
+            </div>
+
+            <div class="mode-status-card">
+                <div class="mode-number">02</div>
+
+                <div>
+                    <strong>Face Detection</strong>
+                    <span>Face detection and recognition pipeline</span>
+                </div>
+
+                <div class="mode-enabled">
+                    Available
+                </div>
+            </div>
+
+            <div class="mode-status-card">
+                <div class="mode-number">03</div>
+
+                <div>
+                    <strong>ANPR</strong>
+                    <span>Automatic number plate recognition</span>
+                </div>
+
+                <div class="mode-enabled">
+                    Available
+                </div>
+            </div>
+
+            <div class="mode-status-card">
+                <div class="mode-number">04</div>
+
+                <div>
+                    <strong>Security</strong>
+                    <span>Intrusion and restricted-area monitoring</span>
+                </div>
+
+                <div class="mode-enabled">
+                    Available
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}

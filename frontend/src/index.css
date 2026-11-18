@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+/* ── Design Tokens ─────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    /* Deep navy-charcoal base */
+    --background:       222 28% 7%;
+    --foreground:       215 25% 92%;
+
+    /* Card is slightly lifted from background */
+    --card:             222 26% 10%;
+    --card-foreground:  215 25% 92%;
+
+    --popover:          222 26% 10%;
+    --popover-foreground: 215 25% 92%;
+
+    /* Cyan-blue primary */
+    --primary:          209 100% 56%;
+    --primary-foreground: 222 28% 7%;
+
+    /* Subtle secondary surface */
+    --secondary:        220 20% 17%;
+    --secondary-foreground: 215 20% 80%;
+
+    /* Muted surfaces */
+    --muted:            220 20% 14%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent:           220 20% 20%;
+    --accent-foreground: 215 25% 92%;
+
+    /* Semantic reds */
+    --destructive:      0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders / inputs */
+    --border:           220 20% 18%;
+    --input:            220 20% 16%;
+    --ring:             209 100% 56%;
+
+    /* Semantic colours (non-tailwind, used in raw CSS) */
+    --color-success:    142 71% 45%;
+    --color-warning:    38 92% 50%;
+    --color-purple:     263 70% 60%;
+    --color-danger:     0 72% 51%;
+
+    --radius: 0.625rem;
+  }
+}
+
+/* ── Base Resets ────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border box-border;
+  }
+
+  html {
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  /* Monospace — event IDs, plate numbers, track IDs, timestamps */
+  .font-mono, code, pre {
+    font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-muted; }
+  ::-webkit-scrollbar-thumb { @apply bg-border rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-muted-foreground/40; }
+}
+
+/* ── Utility classes used across pages ─────────────────────────────────── */
+@layer utilities {
+  /* Page section heading */
+  .page-title {
+    @apply text-2xl font-bold tracking-tight text-foreground;
+  }
+
+  .section-title {
+    @apply text-sm font-semibold tracking-wider uppercase text-muted-foreground;
+  }
+
+  /* Semantic status chips */
+  .status-dot {
+    @apply inline-block w-2 h-2 rounded-full;
+  }
+  .status-dot-green  { @apply bg-green-500 shadow-[0_0_6px_rgba(34,197,94,0.7)]; }
+  .status-dot-amber  { @apply bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.7)]; }
+  .status-dot-red    { @apply bg-red-500  shadow-[0_0_6px_rgba(239,68,68,0.7)]; }
+  .status-dot-gray   { @apply bg-muted-foreground; }
+
+  /* Card hover lift */
+  .card-hover {
+    @apply transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 hover:border-primary/30;
+  }
+
+  /* Source-type segment button */
+  .source-tab {
+    @apply flex items-center gap-1.5 px-3 py-2 rounded-md text-sm font-medium transition-all duration-150 cursor-pointer border border-transparent;
+  }
+  .source-tab-active {
+    @apply bg-primary/15 border-primary/40 text-primary;
+  }
+  .source-tab-inactive {
+    @apply text-muted-foreground hover:text-foreground hover:bg-muted;
+  }
+
+  /* Mode card button */
+  .mode-btn {
+    @apply flex flex-col gap-1 p-3 rounded-lg border transition-all duration-150 cursor-pointer text-left w-full;
+  }
+  .mode-btn-active {
+    @apply border-primary/50 bg-primary/10 text-primary;
+  }
+  .mode-btn-inactive {
+    @apply border-border bg-muted/30 text-muted-foreground hover:border-primary/30 hover:bg-muted/60;
+  }
+
+  /* Upload drop zone */
+  .drop-zone {
+    @apply border-2 border-dashed border-border rounded-xl p-8 text-center transition-all duration-150 cursor-pointer;
+  }
+  .drop-zone-hover {
+    @apply border-primary/60 bg-primary/5;
+  }
+
+  /* Processing state label */
+  .proc-state {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border;
+  }
+  .proc-state-idle     { @apply border-border text-muted-foreground bg-muted/30; }
+  .proc-state-starting { @apply border-amber-500/40 text-amber-400 bg-amber-400/10; }
+  .proc-state-running  { @apply border-green-500/40 text-green-400 bg-green-400/10; }
+  .proc-state-stopping { @apply border-amber-500/40 text-amber-400 bg-amber-400/10; }
+  .proc-state-stopped  { @apply border-border text-muted-foreground bg-muted/20; }
+  .proc-state-failed   { @apply border-red-500/40 text-red-400 bg-red-400/10; }
+  .proc-state-completed { @apply border-blue-500/40 text-blue-400 bg-blue-400/10; }
+
+  /* Event type badge colours */
+  .event-badge {
+    @apply inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold border;
+  }
+  .event-badge-intrusion { @apply border-red-500/40 bg-red-500/10 text-red-400; }
+  .event-badge-loitering { @apply border-amber-500/40 bg-amber-500/10 text-amber-400; }
+  .event-badge-detection { @apply border-sky-500/40 bg-sky-500/10 text-sky-400; }
+  .event-badge-anpr      { @apply border-purple-500/40 bg-purple-500/10 text-purple-400; }
+  .event-badge-face      { @apply border-indigo-500/40 bg-indigo-500/10 text-indigo-400; }
+  .event-badge-default   { @apply border-border bg-muted/30 text-muted-foreground; }
+
+  /* Btn variants */
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-semibold transition-all duration-150
+           bg-primary text-primary-foreground shadow hover:bg-primary/90 active:scale-95
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+           disabled:pointer-events-none disabled:opacity-40 h-9 px-4 py-2 gap-2;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-all duration-150
+           border border-border bg-card text-foreground shadow-sm hover:bg-accent hover:border-primary/30 active:scale-95
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+           disabled:pointer-events-none disabled:opacity-40 h-9 px-4 py-2 gap-2;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-semibold transition-all duration-150
+           bg-destructive text-destructive-foreground shadow hover:bg-destructive/85 active:scale-95
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive focus-visible:ring-offset-2
+           disabled:pointer-events-none disabled:opacity-40 h-9 px-4 py-2 gap-2;
+  }
+
+  /* Input field */
+  .field-input {
+    @apply flex h-9 w-full rounded-md border border-input bg-muted/30 px-3 py-1 text-sm
+           placeholder:text-muted-foreground/60
+           focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring
+           disabled:cursor-not-allowed disabled:opacity-50 transition-colors;
+  }
+
+  /* Pulse animation for RUNNING state */
+  .pulse-running {
+    animation: pulse-ring 2s ease-in-out infinite;
+  }
+  @keyframes pulse-ring {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+  }
+}

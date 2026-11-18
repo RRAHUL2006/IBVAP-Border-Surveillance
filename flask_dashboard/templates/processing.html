@@ -1,0 +1,1019 @@
+{% extends "base.html" %}
+
+{% block title %}AI Processing - IBVAP{% endblock %}
+
+{% block content %}
+
+<div class="page">
+
+    <!-- ========================================================
+         PAGE HEADER
+    ========================================================= -->
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>AI Processing</h1>
+
+            <p class="subtitle">
+                Configure and run real-time video analytics
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================================
+         PROCESSING LAYOUT
+    ========================================================= -->
+
+    <div class="processing-layout">
+
+
+        <!-- ====================================================
+             LEFT CONTROL PANEL
+        ===================================================== -->
+
+        <section class="control-panel card">
+
+            <h2>Processing Configuration</h2>
+
+
+            <!-- ==================================================
+                 AI MODE
+            ================================================== -->
+
+            <div class="form-group">
+
+                <label for="mode">
+                    AI Mode
+                </label>
+
+                <select
+                    id="mode"
+                    class="field-input">
+
+                    <option value="MODE_1">
+                        MODE 1 — Person & Vehicle Tracking
+                    </option>
+
+                    <option value="MODE_2">
+                        MODE 2 — Face Recognition
+                    </option>
+
+                    <option value="MODE_3">
+                        MODE 3 — ANPR + OCR
+                    </option>
+
+                    <option value="MODE_4">
+                        MODE 4 — Intrusion Security
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- ==================================================
+                 VIDEO SOURCE
+            ================================================== -->
+
+            <div class="form-group">
+
+                <label>
+                    Video Source
+                </label>
+
+                <div class="source-buttons">
+
+                    <button
+                        type="button"
+                        class="source-btn active"
+                        data-source="webcam">
+
+                        Webcam
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="source-btn"
+                        data-source="rtsp">
+
+                        RTSP
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="source-btn"
+                        data-source="upload">
+
+                        Video File
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 WEBCAM
+            ================================================== -->
+
+            <div
+                id="webcamSource"
+                class="source-panel">
+
+                <label>
+                    Camera Index
+                </label>
+
+                <input
+                    id="webcamIndex"
+                    class="field-input"
+                    type="number"
+                    value="0"
+                    min="0">
+
+            </div>
+
+
+            <!-- ==================================================
+                 RTSP
+            ================================================== -->
+
+            <div
+                id="rtspSource"
+                class="source-panel hidden">
+
+                <label>
+                    RTSP Stream URL
+                </label>
+
+                <input
+                    id="rtspUrl"
+                    class="field-input"
+                    type="text"
+                    value="rtsp://192.168.1.8:554/ch0_0.264"
+                    placeholder="rtsp://192.168.1.100:554/stream"
+                    autocomplete="off">
+
+                <div
+                    style="
+                        margin-top:8px;
+                        font-size:11px;
+                        color:#94a3b8;
+                        line-height:1.5;
+                    ">
+                    VLC handles camera authentication on the backend.
+                    Username: <strong style="color:#e2e8f0;">admin</strong>
+                    · Password: <strong style="color:#e2e8f0;">blank</strong>
+                </div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 VIDEO FILE
+            ================================================== -->
+
+            <div
+                id="uploadSource"
+                class="source-panel hidden">
+
+                <label>
+                    Video File
+                </label>
+
+                <input
+                    id="videoFile"
+                    class="field-input"
+                    type="file"
+                    accept=".mp4,.avi,.mov,.mkv,.webm">
+
+                <div
+                    id="uploadStatus"
+                    class="upload-status">
+                </div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 CAMERA ID
+            ================================================== -->
+
+            <div class="form-group">
+
+                <label for="cameraId">
+                    Camera ID
+                </label>
+
+                <input
+                    id="cameraId"
+                    class="field-input"
+                    type="text"
+                    value="CAM-01">
+
+            </div>
+
+
+            <!-- ==================================================
+                 MODE 1 — SUSPICIOUS ACTIVITY
+            ================================================== -->
+
+            <div
+                id="suspiciousActivityPanel"
+                class="form-group"
+                style="
+                    margin-top:18px;
+                    padding:16px;
+                    border:1px solid rgba(148,163,184,.18);
+                    border-radius:12px;
+                    background:rgba(15,23,42,.55);
+                ">
+
+
+                <!-- ------------------------------------------------
+                     HEADER
+                ------------------------------------------------- -->
+
+                <div
+                    style="
+                        display:flex;
+                        justify-content:space-between;
+                        align-items:center;
+                        margin-bottom:12px;
+                        gap:12px;
+                    ">
+
+                    <div>
+
+                        <label
+                            style="
+                                margin-bottom:3px;
+                                font-weight:700;
+                            ">
+
+                            Suspicious Activity
+
+                        </label>
+
+                        <div
+                            style="
+                                font-size:12px;
+                                color:#94a3b8;
+                                line-height:1.5;
+                            ">
+
+                            Optional behavioral analysis inside
+                            the Mode 1 tracking pipeline.
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- STATUS BADGE -->
+
+                    <span
+                        id="suspiciousStatusBadge"
+                        style="
+                            font-size:11px;
+                            padding:5px 9px;
+                            border-radius:999px;
+                            background:rgba(148,163,184,.12);
+                            color:#94a3b8;
+                            white-space:nowrap;
+                        ">
+
+                        OFF
+
+                    </span>
+
+                </div>
+
+
+                <!-- ------------------------------------------------
+                     MASTER TOGGLE
+                ------------------------------------------------- -->
+
+                <label
+                    for="suspiciousActivityEnabled"
+                    style="
+                        display:flex;
+                        align-items:center;
+                        gap:10px;
+                        cursor:pointer;
+                        padding:11px;
+                        border-radius:10px;
+                        background:rgba(255,255,255,.04);
+                        border:1px solid rgba(255,255,255,.08);
+                    ">
+
+                    <input
+                        id="suspiciousActivityEnabled"
+                        type="checkbox"
+                        style="
+                            width:18px;
+                            height:18px;
+                            accent-color:#22c55e;
+                            cursor:pointer;
+                        ">
+
+                    <span
+                        style="
+                            font-weight:700;
+                        ">
+
+                        Enable Suspicious Activity Detection
+
+                    </span>
+
+                </label>
+
+
+                <!-- ------------------------------------------------
+                     FEATURES
+                ------------------------------------------------- -->
+
+                <div
+                    id="suspiciousFeatureList"
+                    style="
+                        margin-top:12px;
+                        display:grid;
+                        gap:7px;
+                    ">
+
+
+                    <!-- RUNNING -->
+
+                    <div
+                        class="suspicious-feature"
+                        style="
+                            display:flex;
+                            align-items:center;
+                            gap:9px;
+                            padding:8px 10px;
+                            border-radius:8px;
+                            background:rgba(255,255,255,.025);
+                        ">
+
+                        <span
+                            style="
+                                width:7px;
+                                height:7px;
+                                border-radius:50%;
+                                background:#94a3b8;
+                            ">
+                        </span>
+
+                        <span>
+                            Running Person Detection
+                        </span>
+
+                    </div>
+
+
+                    <!-- CROWD -->
+
+                    <div
+                        class="suspicious-feature"
+                        style="
+                            display:flex;
+                            align-items:center;
+                            gap:9px;
+                            padding:8px 10px;
+                            border-radius:8px;
+                            background:rgba(255,255,255,.025);
+                        ">
+
+                        <span
+                            style="
+                                width:7px;
+                                height:7px;
+                                border-radius:50%;
+                                background:#94a3b8;
+                            ">
+                        </span>
+
+                        <span>
+                            Crowd Detection
+                        </span>
+
+                    </div>
+
+
+                    <!-- WRONG WAY -->
+
+                    <div
+                        class="suspicious-feature"
+                        style="
+                            display:flex;
+                            align-items:center;
+                            gap:9px;
+                            padding:8px 10px;
+                            border-radius:8px;
+                            background:rgba(255,255,255,.025);
+                        ">
+
+                        <span
+                            style="
+                                width:7px;
+                                height:7px;
+                                border-radius:50%;
+                                background:#94a3b8;
+                            ">
+                        </span>
+
+                        <span>
+                            Wrong-Way Detection
+                        </span>
+
+                    </div>
+
+
+                    <!-- OVERSPEED -->
+
+                    <div
+                        class="suspicious-feature"
+                        style="
+                            display:flex;
+                            align-items:center;
+                            gap:9px;
+                            padding:8px 10px;
+                            border-radius:8px;
+                            background:rgba(255,255,255,.025);
+                        ">
+
+                        <span
+                            style="
+                                width:7px;
+                                height:7px;
+                                border-radius:50%;
+                                background:#94a3b8;
+                            ">
+                        </span>
+
+                        <span>
+                            Overspeed Detection
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ------------------------------------------------
+                     PIPELINE INFORMATION
+                ------------------------------------------------- -->
+
+                <div
+                    style="
+                        margin-top:12px;
+                        padding:10px;
+                        border-radius:8px;
+                        font-size:11px;
+                        line-height:1.5;
+                        color:#94a3b8;
+                        background:rgba(0,0,0,.15);
+                    ">
+
+                    <strong
+                        style="color:#e2e8f0;">
+
+                        Single Pipeline:
+
+                    </strong>
+
+                    YOLO → ByteTrack → Tracking +
+                    Optional Suspicious Activity
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 MODE 4 ROI
+            ================================================== -->
+
+            <div
+                id="roiPanel"
+                class="form-group hidden"
+                style="
+                    margin-top:18px;
+                    padding:16px;
+                    border:1px solid rgba(148,163,184,.18);
+                    border-radius:12px;
+                    background:rgba(15,23,42,.55);
+                ">
+
+
+                <div
+                    style="
+                        display:flex;
+                        justify-content:space-between;
+                        align-items:center;
+                        margin-bottom:8px;
+                    ">
+
+                    <div>
+
+                        <label
+                            style="
+                                margin-bottom:3px;
+                            ">
+
+                            Restricted Security Zone
+
+                        </label>
+
+                        <div
+                            style="
+                                font-size:12px;
+                                color:#94a3b8;
+                            ">
+
+                            Draw a polygon on the camera preview.
+
+                        </div>
+
+                    </div>
+
+
+                    <span
+                        id="roiStatusBadge"
+                        style="
+                            font-size:11px;
+                            padding:5px 9px;
+                            border-radius:999px;
+                            background:rgba(245,158,11,.12);
+                            color:#fbbf24;
+                        ">
+
+                        NOT SET
+
+                    </span>
+
+                </div>
+
+
+                <button
+                    id="previewBtn"
+                    type="button"
+                    class="btn-primary"
+                    style="
+                        width:100%;
+                        margin-top:8px;
+                    ">
+
+                    ◇ Preview & Draw Restricted Zone
+
+                </button>
+
+
+                <div
+                    id="roiPointCount"
+                    style="
+                        margin-top:10px;
+                        font-size:12px;
+                        color:#94a3b8;
+                    ">
+
+                    No ROI selected
+
+                </div>
+
+
+                <button
+                    id="clearRoiBtn"
+                    type="button"
+                    class="btn-danger"
+                    style="
+                        width:100%;
+                        margin-top:10px;
+                        display:none;
+                    ">
+
+                    Clear ROI
+
+                </button>
+
+            </div>
+
+
+            <!-- ==================================================
+                 ACTIONS
+            ================================================== -->
+
+            <div class="processing-actions">
+
+                <button
+                    id="startBtn"
+                    class="btn-primary"
+                    onclick="startProcessing()">
+
+                    ▶ Start Processing
+
+                </button>
+
+
+                <button
+                    id="stopBtn"
+                    class="btn-danger"
+                    onclick="stopProcessing()"
+                    disabled>
+
+                    ■ Stop
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ====================================================
+             RIGHT VIDEO PANEL
+        ===================================================== -->
+
+        <section class="video-panel card">
+
+
+            <!-- ==================================================
+                 VIDEO HEADER
+            ================================================== -->
+
+            <div class="video-header">
+
+                <div>
+
+                    <h2>
+                        Live AI Video
+                    </h2>
+
+
+                    <div
+                        id="statusText"
+                        class="status-display">
+
+                        <span
+                            class="status-dot status-idle">
+                        </span>
+
+                        IDLE
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="jobIdDisplay"
+                    class="job-id">
+                </div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 LIVE STREAM
+            ================================================== -->
+
+            <div class="video-container">
+
+                <div
+                    id="videoPlaceholder"
+                    class="video-placeholder">
+
+                    <div class="placeholder-icon">
+                        ◉
+                    </div>
+
+                    <h3>
+                        Waiting for video stream
+                    </h3>
+
+                    <p>
+                        Configure a source and start processing.
+                    </p>
+
+                </div>
+
+
+                <img
+                    id="liveVideo"
+                    class="live-video hidden"
+                    alt="Live AI processing stream">
+
+            </div>
+
+
+            <!-- ==================================================
+                 STREAM INFO
+            ================================================== -->
+
+            <div class="stream-info">
+
+                <div>
+
+                    <span>
+                        Mode
+                    </span>
+
+                    <strong id="activeMode">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Camera
+                    </span>
+
+                    <strong id="activeCamera">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Job
+                    </span>
+
+                    <strong id="activeJob">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 SUSPICIOUS ACTIVITY LIVE STATUS
+            ================================================== -->
+
+            <div
+                id="suspiciousLiveStatus"
+                class="hidden"
+                style="
+                    margin-top:14px;
+                    padding:12px 14px;
+                    border-radius:10px;
+                    border:1px solid rgba(34,197,94,.2);
+                    background:rgba(34,197,94,.05);
+                ">
+
+                <div
+                    style="
+                        display:flex;
+                        justify-content:space-between;
+                        align-items:center;
+                    ">
+
+                    <strong>
+                        Suspicious Activity
+                    </strong>
+
+                    <span
+                        id="suspiciousLiveBadge"
+                        style="
+                            font-size:11px;
+                            font-weight:700;
+                            padding:4px 8px;
+                            border-radius:999px;
+                        ">
+
+                        ACTIVE
+
+                    </span>
+
+                </div>
+
+                <div
+                    style="
+                        margin-top:6px;
+                        font-size:12px;
+                        color:#94a3b8;
+                    ">
+
+                    Running • Crowd • Wrong-Way •
+                    Overspeed analysis enabled
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 ERROR
+            ================================================== -->
+
+            <div
+                id="errorBox"
+                class="error-box hidden">
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+
+<!-- ============================================================
+     ROI DRAWING MODAL
+============================================================= -->
+
+<div
+    id="roiModal"
+    class="hidden"
+    style="
+        position:fixed;
+        inset:0;
+        z-index:9999;
+        background:rgba(2,6,23,.88);
+        backdrop-filter:blur(5px);
+        padding:25px;
+        box-sizing:border-box;
+    ">
+
+    <div
+        style="
+            width:min(1100px,96vw);
+            height:min(850px,94vh);
+            margin:auto;
+            background:#0f172a;
+            border:1px solid rgba(148,163,184,.2);
+            border-radius:16px;
+            overflow:hidden;
+            display:flex;
+            flex-direction:column;
+            box-shadow:0 25px 80px rgba(0,0,0,.5);
+        ">
+
+
+        <!-- ======================================================
+             MODAL HEADER
+        ======================================================= -->
+
+        <div
+            style="
+                padding:16px 20px;
+                border-bottom:1px solid rgba(148,163,184,.15);
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+            ">
+
+            <div>
+
+                <h2 style="margin:0;">
+                    Define Restricted Security Zone
+                </h2>
+
+                <div
+                    style="
+                        margin-top:5px;
+                        color:#94a3b8;
+                        font-size:12px;
+                    ">
+
+                    Click at least 3 points on the video.
+                    Click Confirm when finished.
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="closeRoiBtn"
+                type="button"
+                style="
+                    border:0;
+                    background:transparent;
+                    color:#94a3b8;
+                    font-size:24px;
+                    cursor:pointer;
+                ">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <!-- ======================================================
+             CANVAS AREA
+        ======================================================= -->
+
+        <div
+            style="
+                flex:1;
+                min-height:0;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                background:#020617;
+                padding:12px;
+            ">
+
+            <canvas
+                id="roiCanvas"
+                style="
+                    max-width:100%;
+                    max-height:100%;
+                    width:auto;
+                    height:auto;
+                    cursor:crosshair;
+                    border-radius:8px;
+                ">
+            </canvas>
+
+        </div>
+
+
+        <!-- ======================================================
+             MODAL FOOTER
+        ======================================================= -->
+
+        <div
+            style="
+                padding:14px 18px;
+                border-top:1px solid rgba(148,163,184,.15);
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                gap:10px;
+            ">
+
+            <div
+                id="roiModalStatus"
+                style="
+                    color:#94a3b8;
+                    font-size:13px;
+                ">
+
+                0 points selected
+
+            </div>
+
+
+            <div
+                style="
+                    display:flex;
+                    gap:8px;
+                ">
+
+                <button
+                    id="resetRoiBtn"
+                    type="button"
+                    class="btn-danger">
+
+                    Reset
+
+                </button>
+
+
+                <button
+                    id="confirmRoiBtn"
+                    type="button"
+                    class="btn-primary">
+
+                    ✓ Confirm Restricted Zone
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/processing.js') }}"></script>
+
+{% endblock %}

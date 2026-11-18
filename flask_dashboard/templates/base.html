@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}IBVAP{% endblock %}</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/app.css') }}"
+    >
+</head>
+
+<body>
+
+    <div id="app">
+
+        <!-- ==================================================
+             SIDEBAR
+        =================================================== -->
+
+        <aside class="sidebar">
+
+            <!-- LOGO -->
+            <div class="logo">
+
+                <div class="logo-title">
+                    IBVAP
+                </div>
+
+                <div class="logo-subtitle">
+                    Intelligence Platform
+                </div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 MAIN NAVIGATION
+            =================================================== -->
+
+            <nav>
+
+                <!-- DASHBOARD -->
+
+                <a href="/dashboard">
+                    Dashboard
+                </a>
+
+
+                <!-- AI PROCESSING -->
+
+                <a href="/processing">
+                    AI Processing
+                </a>
+
+
+                <!-- EVENT LOGS -->
+
+                <a href="/events">
+                    Event Logs
+                </a>
+
+
+                <!-- AI INVESTIGATOR -->
+
+                <a href="/investigator">
+                    AI Investigator
+                </a>
+
+
+                <!-- ==================================================
+                     SECURE OPERATIONS
+                =================================================== -->
+
+                <div class="nav-section-title">
+                    SECURE OPERATIONS
+                </div>
+
+
+                <!-- SECURE DATA TRANSFER -->
+
+                <a href="/secure-transfer">
+                    Secure Data Transfer
+                </a>
+
+
+                <!-- COMMAND CENTRE -->
+
+                <a href="/command-centre">
+                    Command Centre
+                </a>
+
+
+                <!-- SETTINGS -->
+
+                <a href="/settings">
+                    Settings
+                </a>
+
+            </nav>
+
+
+            <!-- ==================================================
+                 SYSTEM SERVICES
+            =================================================== -->
+
+            <div class="services">
+
+                <div class="services-title">
+                    SYSTEM SERVICES
+                </div>
+
+
+                <div>
+                    <span class="dot"></span>
+                    API
+                </div>
+
+
+                <div>
+                    <span class="dot"></span>
+                    PostgreSQL
+                </div>
+
+
+                <div>
+                    <span class="dot"></span>
+                    Ollama
+                </div>
+
+            </div>
+
+
+            <!-- VERSION -->
+
+            <div class="version">
+                IBVAP v2.1.0
+            </div>
+
+        </aside>
+
+
+        <!-- ==================================================
+             MAIN CONTENT
+        =================================================== -->
+
+        <main class="main-content">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+
+    <!-- ==================================================
+         GLOBAL JAVASCRIPT
+    =================================================== -->
+
+    <script
+        src="{{ url_for('static', filename='js/app.js') }}">
+    </script>
+
+
+    <!-- PAGE-SPECIFIC JAVASCRIPT -->
+
+    {% block scripts %}
+    {% endblock %}
+
+</body>
+</html>
